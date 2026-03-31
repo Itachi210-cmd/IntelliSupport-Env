@@ -1,57 +1,130 @@
-# 🧠 IntelliSupport Env 2.0
+# 🧠 IntelliSupport Env
 
-**IntelliSupport Env** is a highly polished, offline, entirely deterministic, OpenEnv-compliant simulation environment built for evaluating Customer Support AI agents. It is engineered from the ground up to provide reliable testing, edge-case tracking, and hackathon-winning demonstrations without relying on any external APIs or cloud models.
+**A production-grade, fully offline OpenEnv-compliant simulation environment for training and evaluating Customer Support AI agents.**
 
-## 🌟 Key Features
+![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![No External API](https://img.shields.io/badge/No_External_API-✔-success?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)
 
-*   **OpenEnv Compliant Core**: Designed following standard agent-environment RL loops employing explicit `.reset()`, `.step(action)`, and `.state()` methods.
-*   **Explainable AI (XAI)**: The `RuleBasedAgent` intrinsically determines *why* it chose a specific action based on intent, displaying the exact parsed reasoning in an expandable UI block after every single step.
-*   **Dynamic Shaping Rewards**: Mathematical continuous feedback loops. The environment actively penalizes logic loops (-0.5), invalid/useless system operations (-0.3), and rewards optimal procedural flow (+1.0).
-*   **Customer Frustration Engine**: Simulated customers possess volatile internal states for anger/frustration. Making poor agent decisions repeatedly triggers dynamic dialogue changes, and eventually a terminal system failure (-1.0).
-*   **Advanced Web Dashboard**: A stunning, locally hosted multi-column Streamlit UI complete with real-time telemetry, conversational memory mappings, interactive manual controls, and automated playback.
-*   **Deterministic Evaluation Grader**: Post-resolution heuristics calculate a hard performance score (0.0 to 1.0) based on action accuracy, turn efficiency, and frustration minimization.
+---
 
-## 📂 Modular Architecture
+## 📌 Overview
 
-*   **`app.py`**: The Streamlit frontend framing the entire simulation inside an interactive Web UI / Cockpit.
-*   **`environment.py`**: The strictly isolated OpenEnv state-engine tracking reward mechanics, penalties, and customer conversation states.
-*   **`agent.py`**: NLP/Rule-based expert bot utilizing priority string parsing to act deterministically and reliably.
-*   **`models.py`**: Strong data-typing schemas (Observations, Actions, Task profiles).
-*   **`tasks.py`**: Instantiates dynamic, multi-stage edge cases (e.g. *Easy*: Status Checks, *Medium*: Missing Parts, *Hard*: Delays & Angry Escalations).
-*   **`grader.py`**: Final mathematical evaluation combining efficiency, penalty impacts, and accuracy into a single performance metric.
-*   **`logger.py`**: Native JSON tracker capturing state transitions and RL rewards for external data visualization.
-*   **`main.py`**: Strict CLI wrapper for lightweight, headless terminal deployments.
+**IntelliSupport Env** is a modular, deterministic simulation environment designed to benchmark and evaluate conversational AI agents on real-world customer support workflows — entirely offline, with zero external API dependencies.
+
+It models an OpenEnv-style agent–environment loop where a rule-based agent processes customer queries, executes backend system actions, and receives continuous shaped rewards. Every decision made by the agent is fully explainable, logged, and graded by a deterministic scoring engine.
+
+> Built following the standard **reset → step → state** reinforcement learning paradigm.
+
+---
+
+## ✨ Features
+
+| Feature | Description |
+|---|---|
+| **OpenEnv Compliant** | Standard `reset()`, `step(action)`, `state()` API — compatible with RL agent evaluation pipelines |
+| **Explainable AI (XAI)** | Every agent action includes a human-readable reasoning trace showing which keywords triggered which decision |
+| **Shaped Reward System** | Continuous rewards for correct progress, penalties for loops and wrong actions, and a terminal completion bonus |
+| **Customer Frustration Engine** | Customers have dynamic internal states — repeated agent failures trigger escalating dialogue and eventual session termination |
+| **3 Task Difficulty Levels** | Easy (order tracking), Medium (missing item + partial refund), Hard (delayed + damaged + escalation) |
+| **Deterministic Grader** | Scores agent performance 0.0–1.0 using action accuracy, turn efficiency, and frustration impact |
+| **Streamlit Dashboard** | Full-featured web UI with live telemetry, chat history, manual controls, and auto-simulation playback |
+| **JSON Session Logger** | Every step is logged to a structured JSON file for post-analysis or debugging |
+| **Zero External APIs** | Completely offline — no cloud calls, no internet required |
 
 ---
 
 ## 🚀 Getting Started
 
-The platform runs purely on local Python and relies on zero external AI endpoint keys. It is built to run anywhere, anytime.
+### Prerequisites
 
-### 1. Requirements
+- Python **3.8** or higher
+- pip package manager
 
-Install the web interface library using pip:
+### Installation
 
-```bash
-pip install streamlit
-```
+**1.** Clone the repository and navigate into the project folder.
 
-*(Note: Ensure you are running Python 3.8+)*
+**2.** Install the only required dependency:
 
-### 2. Execution (Web UI)
+> `pip install streamlit`
 
-To launch the graphical dashboard and interact with the AI logic live:
+**3.** Launch the web dashboard:
 
-```bash
-streamlit run app.py
-```
+> `streamlit run app.py`
 
-### 3. Usage Modes
-
-1.  **Manual Mode (You Play Agent)**: Skip the AI! You select the best operational steps via on-screen buttons to resolve the customer's issues and attempt to score a perfect 1.0 Grader Score yourself!
-2.  **Auto Simulation**: Launch the deterministic `RuleBasedAgent` against the environment and watch it flawlessly dismantle customer escalation sequences autonomously with visual explanation tracking.
-3.  **Headless Terminal**: Run `python main.py --mode interactive` directly in your bash shell if you don't want to use the web interface.
+The dashboard will open automatically in your browser at `http://localhost:8501`.
 
 ---
 
-*Designed for high-impact AI/Systems Engineering Hackathons.*
+## 💻 Usage
+
+### 🌐 Web Dashboard
+
+Launch `app.py` with Streamlit to open the full interactive UI. Inside the dashboard you can switch between three modes:
+
+- **Manual Mode** — You take control as the support agent, selecting system actions step by step via on-screen buttons
+- **Interactive AI Mode** — Authorize the `RuleBasedAgent` one turn at a time, inspecting its reasoning at each step
+- **Auto Simulation Mode** — The agent runs the full episode autonomously with paced output, perfect for live demonstrations
+
+### 💻 Headless Terminal
+
+Run the simulation directly from the command line using `main.py` with an optional `--mode` flag:
+
+- `--mode demo` — Auto-run with delays and formatted output
+- `--mode interactive` — Manual CLI control, turn by turn
+- `--mode quiet` — Silent auto-run for scripting or benchmarking
+
+---
+
+## 📁 Project Structure
+
+| File | Role |
+|---|---|
+| `app.py` | Streamlit web dashboard — primary UI entry point |
+| `main.py` | CLI entry point with demo, interactive, and quiet modes |
+| `environment.py` | Core OpenEnv loop — reward engine, frustration tracking, state machine |
+| `agent.py` | Rule-based NLP agent with priority intent parsing and XAI reasoning |
+| `models.py` | Dataclass schemas — `Observation`, `Action`, `Task` |
+| `tasks.py` | Predefined task scenarios for Easy, Medium, and Hard difficulties |
+| `grader.py` | Deterministic post-episode evaluation engine |
+| `logger.py` | JSON session logger for trajectory analysis |
+| `logs/` | Auto-generated session logs (created at runtime) |
+
+---
+
+## 📊 Reward Structure
+
+| Event | Reward |
+|---|---|
+| Correct system action — state advances | `+0.5` |
+| Task resolved successfully | `+1.0` |
+| Efficiency bonus (completed in optimal steps) | `+0.5` |
+| Wrong or off-topic action | `-0.3` |
+| Repeated action detected (loop) | `-0.5` |
+| Turn limit exceeded without resolution | `-1.0` |
+| Customer exits in frustration | `-1.0` |
+
+---
+
+## 🧩 System Architecture
+
+The system is broken into four decoupled layers:
+
+- **Agent Layer** — The `RuleBasedAgent` uses priority-weighted regex intent detection to select the most appropriate action and explains its decision in plain language.
+- **Environment Layer** — `CustomerSupportEnv` manages the customer state machine, computes shaped rewards at every step, and tracks customer frustration levels.
+- **Task Manager** — Predefined `Task` profiles define the customer's scripted turns, frustration responses, transition conditions, and expected action sequences.
+- **Evaluation Layer** — The `DeterministicGrader` produces a final normalized score (0.0–1.0) after each episode based on accuracy, efficiency, and resolution outcome.
+
+---
+
+## 📜 License
+
+Distributed under the **MIT License**.
+
+---
+
+<div align="center">
+  <sub>Built with Python · Streamlit · Rule-Based NLP · OpenEnv Architecture</sub>
+</div>
