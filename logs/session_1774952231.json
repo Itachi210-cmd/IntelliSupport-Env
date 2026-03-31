@@ -1,0 +1,83 @@
+[
+    {
+        "task_id": "T01",
+        "turn": 1,
+        "action": "CHECK_ORDER",
+        "response": "Checking your order status now.",
+        "reward": 0.5,
+        "customer_state": 1,
+        "outcome": null
+    },
+    {
+        "task_id": "T01",
+        "turn": 2,
+        "action": "CLARIFY",
+        "response": "Could you clarify which item you mean?",
+        "reward": 0.5,
+        "customer_state": 2,
+        "outcome": null
+    },
+    {
+        "task_id": "T01",
+        "turn": 3,
+        "action": "NONE",
+        "response": "It will arrive tomorrow.",
+        "reward": 2.0,
+        "customer_state": 3,
+        "outcome": null
+    },
+    {
+        "task_id": "T01",
+        "turn": 3,
+        "action": null,
+        "response": null,
+        "reward": 3.0,
+        "customer_state": 3,
+        "outcome": "resolved"
+    },
+    {
+        "task_id": "T02",
+        "turn": 1,
+        "action": "CHECK_INVENTORY",
+        "response": "Let me check our inventory for the missing item.",
+        "reward": 0.5,
+        "customer_state": 1,
+        "outcome": null
+    },
+    {
+        "task_id": "T02",
+        "turn": 2,
+        "action": "CHECK_INVENTORY",
+        "response": "Let me check our inventory for the missing item.",
+        "reward": -0.8,
+        "customer_state": 1,
+        "outcome": null
+    },
+    {
+        "task_id": "T02",
+        "turn": 3,
+        "action": "NONE",
+        "response": "I am not sure I understand. Could you rephrase?",
+        "reward": -0.3,
+        "customer_state": 1,
+        "outcome": null
+    },
+    {
+        "task_id": "T02",
+        "turn": 4,
+        "action": "NONE",
+        "response": "I am not sure I understand. Could you rephrase?",
+        "reward": -1.0,
+        "customer_state": 1,
+        "outcome": null
+    },
+    {
+        "task_id": "T02",
+        "turn": 4,
+        "action": null,
+        "response": null,
+        "reward": -1.6,
+        "customer_state": 1,
+        "outcome": "customer_left_angry"
+    }
+]

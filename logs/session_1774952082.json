@@ -1,0 +1,29 @@
+[
+    {
+        "task_id": "T01",
+        "turn": 1,
+        "action": "CLARIFY",
+        "response": "check this ",
+        "reward": -0.3,
+        "customer_state": 0,
+        "outcome": null
+    },
+    {
+        "task_id": "T01",
+        "turn": 2,
+        "action": "CHECK_ORDER",
+        "response": "check this",
+        "reward": 0.5,
+        "customer_state": 1,
+        "outcome": null
+    },
+    {
+        "task_id": "T01",
+        "turn": 3,
+        "action": "PARTIAL_REFUND",
+        "response": "\"Let me check your order details for you.\"",
+        "reward": -0.3,
+        "customer_state": 1,
+        "outcome": null
+    }
+]
